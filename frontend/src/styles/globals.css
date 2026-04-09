@@ -1,0 +1,477 @@
+/* ═══════════════════════════════════════════════════════════════
+   CHRONICLE — Design System v2
+   Aesthetic: Editorial Brutalism meets Scandinavian Warmth
+   Light mode, ink typography, terracotta accents
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=IBM+Plex+Mono:wght@300;400;500;600&family=Instrument+Sans:wght@300;400;500;600&display=swap");
+
+/* ── Tokens ─────────────────────────────────────────────────── */
+:root {
+  /* Palette */
+  --cream: #f5f0e8;
+  --cream-dark: #ede6d6;
+  --cream-deeper: #e4dac6;
+  --ink: #1a1612;
+  --ink-soft: #3d342a;
+  --ink-muted: #7a6e62;
+  --ink-ghost: #b5ac9e;
+  --rule: #d4cabc;
+  --rule-dark: #c0b4a4;
+
+  --terracotta: #c4533a;
+  --terracotta-lt: #d4735c;
+  --terracotta-bg: #f5eae6;
+  --amber: #c48b2a;
+  --amber-bg: #f5edd6;
+  --sage: #4a7b5e;
+  --sage-bg: #e6f0eb;
+  --slate: #4a6070;
+  --slate-bg: #e6ecf0;
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  /* Spacing */
+  --topbar-h: 56px;
+  --panel-gap: 2px;
+  --radius: 0px; /* zero — brutalist */
+  --radius-sm: 3px;
+
+  /* Shadows — pressed paper effect */
+  --shadow-sm: 2px 2px 0 var(--rule-dark);
+  --shadow-md: 3px 3px 0 var(--rule-dark);
+  --shadow-lg: 4px 4px 0 var(--ink-muted);
+  --shadow-ink: 4px 4px 0 var(--ink);
+
+  /* Transitions */
+  --t-fast: 120ms ease;
+  --t-base: 220ms ease;
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  font-size: 18px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--terracotta);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+input,
+textarea,
+select {
+  font-family: var(--font-body);
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule-dark);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* ── Typography Utilities ───────────────────────────────────── */
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.label-caps {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ── Layout Primitives ──────────────────────────────────────── */
+.panel {
+  background: var(--cream);
+  border: 1.5px solid var(--rule);
+}
+
+.panel-dark {
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  color: var(--cream);
+}
+
+.panel-cream {
+  background: var(--cream-dark);
+  border: 1.5px solid var(--rule);
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 11px 22px;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all var(--t-fast);
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+.btn:hover {
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: var(--shadow-md);
+  transform: translate(-1px, -1px);
+}
+.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--cream);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+
+.btn-ghost {
+  border-color: var(--rule-dark);
+  color: var(--ink-muted);
+  box-shadow: none;
+}
+.btn-ghost:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+}
+
+.btn-sm {
+  padding: 7px 15px;
+  font-size: 0.75rem;
+}
+.btn-lg {
+  padding: 15px 30px;
+  font-size: 0.95rem;
+}
+
+/* ── Form Elements ──────────────────────────────────────────── */
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--cream);
+  border: 1.5px solid var(--rule-dark);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color var(--t-fast);
+}
+.input:focus {
+  border-color: var(--ink);
+}
+.input::placeholder {
+  color: var(--ink-ghost);
+}
+
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237A6E62'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+/* ── Priority & Category Badges ─────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid;
+}
+
+.badge-urgent {
+  background: #f5eae6;
+  color: #c4533a;
+  border-color: #c4533a;
+}
+.badge-high {
+  background: #f5edd6;
+  color: #c48b2a;
+  border-color: #c48b2a;
+}
+.badge-medium {
+  background: #e6ecf0;
+  color: #4a6070;
+  border-color: #4a6070;
+}
+.badge-low {
+  background: #e6f0eb;
+  color: #4a7b5e;
+  border-color: #4a7b5e;
+}
+
+.badge-work {
+  background: #eae6f5;
+  color: #5a4a8b;
+  border-color: #5a4a8b;
+}
+.badge-study {
+  background: #e6edf5;
+  color: #3a6090;
+  border-color: #3a6090;
+}
+.badge-personal {
+  background: #e6f0eb;
+  color: #4a7b5e;
+  border-color: #4a7b5e;
+}
+.badge-health {
+  background: #f5eae6;
+  color: #c4533a;
+  border-color: #c4533a;
+}
+.badge-finance {
+  background: #f5edd6;
+  color: #c48b2a;
+  border-color: #c48b2a;
+}
+.badge-other {
+  background: var(--cream-dark);
+  color: var(--ink-muted);
+  border-color: var(--rule-dark);
+}
+
+/* ── Rule Dividers ──────────────────────────────────────────── */
+.rule {
+  border: none;
+  border-top: 1.5px solid var(--rule);
+}
+.rule-dark {
+  border: none;
+  border-top: 1.5px solid var(--rule-dark);
+}
+.rule-ink {
+  border: none;
+  border-top: 1.5px solid var(--ink);
+}
+
+/* ── Skeleton ────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--cream-dark) 25%,
+    var(--cream-deeper) 50%,
+    var(--cream-dark) 75%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+/* ── Recharts overrides ──────────────────────────────────────── */
+.recharts-default-tooltip {
+  background: var(--ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: var(--cream) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.85rem !important;
+  box-shadow: var(--shadow-md) !important;
+}
+.recharts-tooltip-label {
+  color: var(--ink-ghost) !important;
+  margin-bottom: 4px !important;
+}
+.recharts-cartesian-grid line {
+  stroke: var(--rule) !important;
+}
+.recharts-text {
+  fill: var(--ink-muted) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.75rem !important;
+}
+
+/* ── Date Picker overrides ───────────────────────────────────── */
+.react-datepicker {
+  background: var(--cream) !important;
+  border: 1.5px solid var(--ink) !important;
+  font-family: var(--font-mono) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+.react-datepicker__header {
+  background: var(--ink) !important;
+  border-radius: 0 !important;
+  border-bottom: none !important;
+}
+.react-datepicker__current-month,
+.react-datepicker__day-name {
+  color: var(--cream) !important;
+  font-family: var(--font-mono) !important;
+}
+.react-datepicker__day {
+  color: var(--ink) !important;
+  border-radius: 0 !important;
+}
+.react-datepicker__day:hover {
+  background: var(--cream-dark) !important;
+  border-radius: 0 !important;
+}
+.react-datepicker__day--selected {
+  background: var(--terracotta) !important;
+  color: var(--cream) !important;
+  border-radius: 0 !important;
+}
+.react-datepicker__input-container input {
+  width: 100%;
+}
+
+/* ── Animations ──────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-up {
+  animation: fadeUp 0.35s ease forwards;
+}
+.anim-in {
+  animation: fadeIn 0.25s ease forwards;
+}
+.anim-spin {
+  animation: spin 0.9s linear infinite;
+}
+
+/* ── Noise texture overlay ───────────────────────────────────── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+  .show-mobile {
+    display: flex !important;
+  }
+}
+@media (min-width: 769px) {
+  .show-mobile {
+    display: none !important;
+  }
+}
