@@ -27,7 +27,7 @@ app.use(helmet());
 // ─── CORS ───────────────────────────────────────────────────────────────────
 const allowedOrigins = [
   process.env.FRONTEND_URL || "http://localhost:3000",
-  "https://smart-dashboard.vercel.app", // update after deployment
+  "https://chronicleapp-dashboard.vercel.app", // update after deployment
 ];
 
 app.use(
