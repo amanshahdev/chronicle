@@ -56,7 +56,7 @@ export default function TasksPage() {
   return (
     <div>
       {/* Page header */}
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 24, paddingBottom: 16, borderBottom: '2px solid var(--ink)' }}>
+      <div className="tasks-page-header" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 24, paddingBottom: 16, borderBottom: '2px solid var(--ink)' }}>
         <div>
           <div className="label-caps" style={{ marginBottom: 4, color: 'var(--terracotta)' }}>02 · Task Ledger</div>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2.2rem', fontWeight: 900, lineHeight: 1, letterSpacing: '-0.02em' }}>
@@ -66,7 +66,7 @@ export default function TasksPage() {
             {total} TOTAL · {completed} DONE · {pct}% COMPLETE
           </div>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div className="tasks-page-actions" style={{ display: 'flex', gap: 10 }}>
           <button className="btn btn-ghost btn-sm" onClick={() => setFiltersOpen(v => !v)}>
             <SlidersHorizontal size={13} /> {filtersOpen ? 'Hide Filters' : 'Filters'}
           </button>
@@ -90,7 +90,7 @@ export default function TasksPage() {
       )}
 
       {/* Search bar */}
-      <div style={{ display: 'flex', gap: 0, marginBottom: filtersOpen ? 0 : 20, border: '1.5px solid var(--rule-dark)' }}>
+      <div className="tasks-searchbar" style={{ display: 'flex', gap: 0, marginBottom: filtersOpen ? 0 : 20, border: '1.5px solid var(--rule-dark)' }}>
         <div style={{ padding: '10px 14px', borderRight: '1.5px solid var(--rule)', color: 'var(--ink-ghost)', display: 'flex', alignItems: 'center' }}>
           <Search size={15} />
         </div>
@@ -105,6 +105,7 @@ export default function TasksPage() {
         />
         {/* Sort */}
         <select
+          className="tasks-search-select"
           value={sortBy} onChange={e => setSortBy(e.target.value)}
           style={{
             border: 'none', borderLeft: '1.5px solid var(--rule)', background: 'var(--cream-dark)',
@@ -117,7 +118,7 @@ export default function TasksPage() {
           <option value="priority">PRIORITY</option>
           <option value="title">TITLE</option>
         </select>
-        <button onClick={() => setOrder(p => p === 'desc' ? 'asc' : 'desc')} style={{
+        <button className="tasks-search-order" onClick={() => setOrder(p => p === 'desc' ? 'asc' : 'desc')} style={{
           background: 'var(--cream-dark)', border: 'none', borderLeft: '1.5px solid var(--rule)',
           padding: '0 14px', fontFamily: 'var(--font-mono)', fontSize: '0.62rem',
           color: 'var(--ink-muted)', cursor: 'pointer', letterSpacing: '0.04em',
@@ -179,7 +180,7 @@ export default function TasksPage() {
       ) : (
         <div style={{ border: '1.5px solid var(--rule)', borderBottom: 'none' }}>
           {/* Ledger header */}
-          <div style={{
+          <div className="tasks-ledger-header hide-mobile" style={{
             display: 'grid', gridTemplateColumns: '6px 1fr auto',
             background: 'var(--ink)', color: 'var(--cream)',
             padding: '0', borderBottom: '1.5px solid var(--ink)',
@@ -205,12 +206,71 @@ export default function TasksPage() {
       )}
 
       {tasks.length > 0 && (
-        <div style={{ marginTop: 12, fontFamily: 'var(--font-mono)', fontSize: '0.58rem', color: 'var(--ink-ghost)', letterSpacing: '0.06em', textAlign: 'right' }}>
+        <div className="tasks-records-count" style={{ marginTop: 12, fontFamily: 'var(--font-mono)', fontSize: '0.58rem', color: 'var(--ink-ghost)', letterSpacing: '0.06em', textAlign: 'right' }}>
           SHOWING {tasks.length} OF {total} RECORDS
         </div>
       )}
 
       <TaskDrawer isOpen={drawerOpen} onClose={() => { setDrawerOpen(false); setEditTask(null); }} editTask={editTask} />
+
+      <style>{`
+        @media (max-width: 900px) {
+          .tasks-page-header {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 12px;
+          }
+
+          .tasks-page-actions {
+            width: 100%;
+          }
+
+          .tasks-page-actions .btn {
+            flex: 1;
+            justify-content: center;
+          }
+
+          .tasks-searchbar {
+            flex-wrap: wrap;
+          }
+
+          .tasks-search-select,
+          .tasks-search-order {
+            min-height: 40px;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .tasks-page-actions {
+            flex-direction: column;
+          }
+
+          .tasks-searchbar > div:first-child {
+            border-right: none !important;
+            border-bottom: 1.5px solid var(--rule);
+            width: 40px;
+            justify-content: center;
+          }
+
+          .tasks-searchbar input {
+            min-width: 0;
+            width: calc(100% - 40px);
+            border-bottom: 1.5px solid var(--rule);
+          }
+
+          .tasks-search-select,
+          .tasks-search-order {
+            flex: 1;
+            border-left: none !important;
+            border-top: 1.5px solid var(--rule) !important;
+            padding: 10px 12px !important;
+          }
+
+          .tasks-records-count {
+            text-align: left !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }

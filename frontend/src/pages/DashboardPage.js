@@ -76,7 +76,7 @@ export default function DashboardPage() {
   return (
     <div>
       {/* Masthead date strip */}
-      <div style={{
+      <div className="dashboard-masthead" style={{
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         paddingBottom: 14, marginBottom: 0,
         borderBottom: '3px double var(--ink)',
@@ -93,14 +93,14 @@ export default function DashboardPage() {
       </div>
 
       {/* 3-column grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1.3fr 1fr', gap: 0, borderBottom: '1.5px solid var(--rule)' }}>
+      <div className="dashboard-grid" style={{ display: 'grid', gridTemplateColumns: '1.6fr 1.3fr 1fr', gap: 0, borderBottom: '1.5px solid var(--rule)' }}>
 
         {/* ── COL 1: Metrics + Chart ─────────────────────────── */}
-        <div style={{ borderRight: '1.5px solid var(--rule)', paddingRight: 28, paddingTop: 24 }}>
+        <div className="dashboard-col dashboard-col-1" style={{ borderRight: '1.5px solid var(--rule)', paddingRight: 28, paddingTop: 24 }}>
           <SectionHead label="Performance Summary" />
 
           {/* Metrics 2x2 */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 24px' }}>
+          <div className="dashboard-metrics-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 24px' }}>
             <Metric label="Total Tasks" value={overview?.totalTasks ?? '—'} sub="All time" />
             <Metric label="Completed" value={overview?.completedTasks ?? '—'} sub={`${overview?.weekCompleted ?? 0} this week`} accent="var(--sage)" />
             <Metric label="Pending" value={overview?.pendingTasks ?? '—'} sub="Awaiting action" />
@@ -180,7 +180,7 @@ export default function DashboardPage() {
         </div>
 
         {/* ── COL 2: Upcoming Tasks ────────────────────────────── */}
-        <div style={{ borderRight: '1.5px solid var(--rule)', paddingLeft: 28, paddingRight: 28, paddingTop: 24 }}>
+        <div className="dashboard-col dashboard-col-2" style={{ borderRight: '1.5px solid var(--rule)', paddingLeft: 28, paddingRight: 28, paddingTop: 24 }}>
           <SectionHead label="Upcoming Tasks" action={
             <Link to="/tasks" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.58rem', color: 'var(--terracotta)', letterSpacing: '0.06em', textDecoration: 'none', borderBottom: '1px solid var(--terracotta)' }}>
               ALL →
@@ -218,7 +218,7 @@ export default function DashboardPage() {
         </div>
 
         {/* ── COL 3: AI Plan + Quick Stats ─────────────────────── */}
-        <div style={{ paddingLeft: 28, paddingTop: 24 }}>
+        <div className="dashboard-col dashboard-col-3" style={{ paddingLeft: 28, paddingTop: 24 }}>
           <SectionHead label="Today's AI Plan" action={
             <Link to="/ai-planner" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.58rem', color: 'var(--terracotta)', letterSpacing: '0.06em', textDecoration: 'none', borderBottom: '1px solid var(--terracotta)' }}>
               OPEN →
@@ -331,11 +331,31 @@ export default function DashboardPage() {
 
       <style>{`
         @media(max-width:900px){
-          div[style*="gridTemplateColumns: '1.6fr 1.3fr 1fr'"] {
+          .dashboard-masthead {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 8px;
+            padding-bottom: 12px;
+          }
+
+          .dashboard-grid {
             grid-template-columns: 1fr !important;
           }
-          div[style*="gridTemplateColumns: '1fr 1fr'"][style*="gap: '0 24px'"] {
+
+          .dashboard-col {
+            border-right: none !important;
+            border-bottom: 1px solid var(--rule);
+            padding: 18px 0 !important;
+          }
+
+          .dashboard-metrics-grid {
             grid-template-columns: 1fr 1fr !important;
+          }
+        }
+
+        @media(max-width:640px){
+          .dashboard-metrics-grid {
+            grid-template-columns: 1fr !important;
           }
         }
       `}</style>

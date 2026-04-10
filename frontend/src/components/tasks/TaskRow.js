@@ -42,7 +42,7 @@ export default function TaskRow({ task, onEdit }) {
       }}
     >
       {/* Main row */}
-      <div style={{
+      <div className="task-row-main" style={{
         display: 'grid',
         gridTemplateColumns: '6px 1fr auto',
         gap: 0,
@@ -53,7 +53,7 @@ export default function TaskRow({ task, onEdit }) {
         <div style={{ background: dotColor, flexShrink: 0 }} />
 
         {/* Content */}
-        <div style={{ padding: '10px 16px', display: 'flex', flexDirection: 'column', gap: 5 }}>
+        <div className="task-row-content" style={{ padding: '10px 16px', display: 'flex', flexDirection: 'column', gap: 5 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             {/* Checkbox */}
             <button
@@ -92,7 +92,7 @@ export default function TaskRow({ task, onEdit }) {
           </div>
 
           {/* Meta row */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginLeft: 27, flexWrap: 'wrap' }}>
+          <div className="task-row-meta" style={{ display: 'flex', alignItems: 'center', gap: 16, marginLeft: 27, flexWrap: 'wrap' }}>
             {dl && (
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', color: dl.color, letterSpacing: '0.07em' }}>
                 {dl.txt}
@@ -117,7 +117,7 @@ export default function TaskRow({ task, onEdit }) {
         </div>
 
         {/* Actions */}
-        <div style={{
+        <div className="task-row-actions" style={{
           display: 'flex', alignItems: 'center', gap: 0,
           borderLeft: '1.5px solid var(--rule)',
         }}>
@@ -164,7 +164,7 @@ export default function TaskRow({ task, onEdit }) {
             exit={{ height: 0, opacity: 0 }}
             style={{ overflow: 'hidden', borderTop: '1px dashed var(--rule)' }}
           >
-            <div style={{ padding: '14px 22px 14px 28px', background: 'var(--cream-dark)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div className="task-row-expanded" style={{ padding: '14px 22px 14px 28px', background: 'var(--cream-dark)', display: 'flex', flexDirection: 'column', gap: 10 }}>
               {task.description && (
                 <p style={{ fontSize: '0.83rem', color: 'var(--ink-soft)', lineHeight: 1.65, fontStyle: 'italic' }}>
                   {task.description}
@@ -194,6 +194,34 @@ export default function TaskRow({ task, onEdit }) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .task-row-main {
+            grid-template-columns: 6px 1fr !important;
+          }
+
+          .task-row-content {
+            padding: 10px 12px !important;
+          }
+
+          .task-row-meta {
+            margin-left: 0 !important;
+            gap: 10px !important;
+          }
+
+          .task-row-actions {
+            grid-column: 2;
+            border-left: none !important;
+            border-top: 1px solid var(--rule);
+            justify-content: flex-end;
+          }
+
+          .task-row-expanded {
+            padding: 12px !important;
+          }
+        }
+      `}</style>
     </motion.div>
   );
 }

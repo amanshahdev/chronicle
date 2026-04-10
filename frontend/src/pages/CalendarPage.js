@@ -73,6 +73,7 @@ export default function CalendarPage() {
     <div>
       {/* Header */}
       <div
+        className="calendar-header"
         style={{
           display: "flex",
           alignItems: "flex-end",
@@ -112,7 +113,7 @@ export default function CalendarPage() {
             {totalThisMonth} TASKS SCHEDULED THIS MONTH
           </div>
         </div>
-        <div style={{ display: "flex", gap: 0 }}>
+        <div className="calendar-nav" style={{ display: "flex", gap: 0 }}>
           <button onClick={prev} style={{ ...navBtn }}>
             ← PREV
           </button>
@@ -135,6 +136,7 @@ export default function CalendarPage() {
       </div>
 
       <div
+        className="calendar-layout"
         style={{
           display: "grid",
           gridTemplateColumns: selected ? "1fr 280px" : "1fr",
@@ -142,180 +144,195 @@ export default function CalendarPage() {
         }}
       >
         {/* Calendar grid */}
-        <div>
-          {/* Weekday header */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(7, 1fr)",
-              borderBottom: "1.5px solid var(--ink)",
-            }}
-          >
-            {WEEKDAYS.map((d) => (
+        <div className="calendar-main">
+          <div className="calendar-grid-scroll" style={{ overflowX: "auto" }}>
+            <div className="calendar-grid-inner" style={{ minWidth: 700 }}>
+              {/* Weekday header */}
               <div
-                key={d}
                 style={{
-                  padding: "10px 8px",
-                  textAlign: "center",
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "0.6rem",
-                  letterSpacing: "0.1em",
-                  color: "var(--ink-muted)",
-                  borderRight: "1px solid var(--rule)",
+                  display: "grid",
+                  gridTemplateColumns: "repeat(7, 1fr)",
+                  borderBottom: "1.5px solid var(--ink)",
                 }}
               >
-                {d}
-              </div>
-            ))}
-          </div>
-
-          {/* Days */}
-          <div
-            style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)" }}
-          >
-            {days.map((day, idx) => {
-              const key = format(day, "yyyy-MM-dd");
-              const dayTasks = byDate[key] || [];
-              const inMonth = isSameMonth(day, current);
-              const todayDay = isToday(day);
-              const isSel = selected && isSameDay(day, selected);
-              const isWeekend = day.getDay() === 0 || day.getDay() === 6;
-              const maxShow = 3;
-
-              return (
-                <div
-                  key={key}
-                  onClick={() => inMonth && setSelected(isSel ? null : day)}
-                  style={{
-                    minHeight: 110,
-                    padding: "8px",
-                    borderRight:
-                      (idx + 1) % 7 !== 0 ? "1px solid var(--rule)" : "none",
-                    borderBottom: "1px solid var(--rule)",
-                    cursor: inMonth ? "pointer" : "default",
-                    opacity: inMonth ? 1 : 0.3,
-                    background: isSel
-                      ? "var(--cream-dark)"
-                      : isWeekend && inMonth
-                        ? "rgba(26,22,18,0.02)"
-                        : "transparent",
-                    transition: "background 0.15s",
-                    position: "relative",
-                  }}
-                  onMouseEnter={(e) => {
-                    if (inMonth && !isSel)
-                      e.currentTarget.style.background = "var(--cream-dark)";
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!isSel)
-                      e.currentTarget.style.background =
-                        isWeekend && inMonth
-                          ? "rgba(26,22,18,0.02)"
-                          : "transparent";
-                  }}
-                >
-                  {/* Day number */}
+                {WEEKDAYS.map((d) => (
                   <div
+                    key={d}
                     style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "flex-start",
-                      marginBottom: 6,
+                      padding: "10px 8px",
+                      textAlign: "center",
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "0.6rem",
+                      letterSpacing: "0.1em",
+                      color: "var(--ink-muted)",
+                      borderRight: "1px solid var(--rule)",
                     }}
                   >
-                    <span
+                    {d}
+                  </div>
+                ))}
+              </div>
+
+              {/* Days */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(7, 1fr)",
+                }}
+              >
+                {days.map((day, idx) => {
+                  const key = format(day, "yyyy-MM-dd");
+                  const dayTasks = byDate[key] || [];
+                  const inMonth = isSameMonth(day, current);
+                  const todayDay = isToday(day);
+                  const isSel = selected && isSameDay(day, selected);
+                  const isWeekend = day.getDay() === 0 || day.getDay() === 6;
+                  const maxShow = 3;
+
+                  return (
+                    <div
+                      key={key}
+                      onClick={() => inMonth && setSelected(isSel ? null : day)}
                       style={{
-                        fontFamily: "var(--font-display)",
-                        fontWeight: todayDay ? 900 : 400,
-                        fontSize: todayDay ? "1rem" : "0.9rem",
-                        color: todayDay
-                          ? "var(--terracotta)"
-                          : isSel
-                            ? "var(--ink)"
-                            : inMonth
-                              ? "var(--ink)"
-                              : "var(--ink-ghost)",
-                        lineHeight: 1,
+                        minHeight: 110,
+                        padding: "8px",
+                        borderRight:
+                          (idx + 1) % 7 !== 0
+                            ? "1px solid var(--rule)"
+                            : "none",
+                        borderBottom: "1px solid var(--rule)",
+                        cursor: inMonth ? "pointer" : "default",
+                        opacity: inMonth ? 1 : 0.3,
+                        background: isSel
+                          ? "var(--cream-dark)"
+                          : isWeekend && inMonth
+                            ? "rgba(26,22,18,0.02)"
+                            : "transparent",
+                        transition: "background 0.15s",
+                        position: "relative",
+                      }}
+                      onMouseEnter={(e) => {
+                        if (inMonth && !isSel)
+                          e.currentTarget.style.background =
+                            "var(--cream-dark)";
+                      }}
+                      onMouseLeave={(e) => {
+                        if (!isSel)
+                          e.currentTarget.style.background =
+                            isWeekend && inMonth
+                              ? "rgba(26,22,18,0.02)"
+                              : "transparent";
                       }}
                     >
-                      {format(day, "d")}
-                    </span>
-                    {todayDay && (
+                      {/* Day number */}
                       <div
                         style={{
-                          width: 5,
-                          height: 5,
-                          borderRadius: "50%",
-                          background: "var(--terracotta)",
-                          marginTop: 2,
-                        }}
-                      />
-                    )}
-                  </div>
-
-                  {/* Task indicators */}
-                  <div
-                    style={{ display: "flex", flexDirection: "column", gap: 2 }}
-                  >
-                    {dayTasks.slice(0, maxShow).map((task, i) => {
-                      const col = PRIORITY_STROKE[task.priority] || "#4A6070";
-                      return (
-                        <div
-                          key={i}
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 4,
-                          }}
-                        >
-                          <div
-                            style={{
-                              width: 3,
-                              height: 3,
-                              borderRadius: "50%",
-                              background: col,
-                              flexShrink: 0,
-                            }}
-                          />
-                          <span
-                            style={{
-                              fontFamily: "var(--font-body)",
-                              fontSize: "0.65rem",
-                              color:
-                                task.status === "Completed"
-                                  ? "var(--ink-ghost)"
-                                  : "var(--ink-soft)",
-                              textDecoration:
-                                task.status === "Completed"
-                                  ? "line-through"
-                                  : "none",
-                              overflow: "hidden",
-                              textOverflow: "ellipsis",
-                              whiteSpace: "nowrap",
-                              lineHeight: 1.2,
-                            }}
-                          >
-                            {task.title}
-                          </span>
-                        </div>
-                      );
-                    })}
-                    {dayTasks.length > maxShow && (
-                      <span
-                        style={{
-                          fontFamily: "var(--font-mono)",
-                          fontSize: "0.55rem",
-                          color: "var(--ink-ghost)",
-                          letterSpacing: "0.04em",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "flex-start",
+                          marginBottom: 6,
                         }}
                       >
-                        +{dayTasks.length - maxShow} MORE
-                      </span>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+                        <span
+                          style={{
+                            fontFamily: "var(--font-display)",
+                            fontWeight: todayDay ? 900 : 400,
+                            fontSize: todayDay ? "1rem" : "0.9rem",
+                            color: todayDay
+                              ? "var(--terracotta)"
+                              : isSel
+                                ? "var(--ink)"
+                                : inMonth
+                                  ? "var(--ink)"
+                                  : "var(--ink-ghost)",
+                            lineHeight: 1,
+                          }}
+                        >
+                          {format(day, "d")}
+                        </span>
+                        {todayDay && (
+                          <div
+                            style={{
+                              width: 5,
+                              height: 5,
+                              borderRadius: "50%",
+                              background: "var(--terracotta)",
+                              marginTop: 2,
+                            }}
+                          />
+                        )}
+                      </div>
+
+                      {/* Task indicators */}
+                      <div
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: 2,
+                        }}
+                      >
+                        {dayTasks.slice(0, maxShow).map((task, i) => {
+                          const col =
+                            PRIORITY_STROKE[task.priority] || "#4A6070";
+                          return (
+                            <div
+                              key={i}
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 4,
+                              }}
+                            >
+                              <div
+                                style={{
+                                  width: 3,
+                                  height: 3,
+                                  borderRadius: "50%",
+                                  background: col,
+                                  flexShrink: 0,
+                                }}
+                              />
+                              <span
+                                style={{
+                                  fontFamily: "var(--font-body)",
+                                  fontSize: "0.65rem",
+                                  color:
+                                    task.status === "Completed"
+                                      ? "var(--ink-ghost)"
+                                      : "var(--ink-soft)",
+                                  textDecoration:
+                                    task.status === "Completed"
+                                      ? "line-through"
+                                      : "none",
+                                  overflow: "hidden",
+                                  textOverflow: "ellipsis",
+                                  whiteSpace: "nowrap",
+                                  lineHeight: 1.2,
+                                }}
+                              >
+                                {task.title}
+                              </span>
+                            </div>
+                          );
+                        })}
+                        {dayTasks.length > maxShow && (
+                          <span
+                            style={{
+                              fontFamily: "var(--font-mono)",
+                              fontSize: "0.55rem",
+                              color: "var(--ink-ghost)",
+                              letterSpacing: "0.04em",
+                            }}
+                          >
+                            +{dayTasks.length - maxShow} MORE
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -323,6 +340,7 @@ export default function CalendarPage() {
         <AnimatePresence>
           {selected && (
             <motion.div
+              className="calendar-detail-panel"
               initial={{ opacity: 0, x: 16 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 16 }}
@@ -539,7 +557,43 @@ export default function CalendarPage() {
         </AnimatePresence>
       </div>
 
-      <style>{`@media(max-width:768px){div[style*="gridTemplateColumns: '1fr 280px'"]{grid-template-columns:1fr!important;}}`}</style>
+      <style>{`
+        @media (max-width: 900px) {
+          .calendar-header {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 12px;
+          }
+
+          .calendar-nav {
+            width: 100%;
+          }
+
+          .calendar-nav button {
+            flex: 1;
+          }
+
+          .calendar-layout {
+            grid-template-columns: 1fr !important;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .calendar-grid-inner {
+            min-width: 640px !important;
+          }
+
+          .calendar-detail-panel {
+            position: static !important;
+            top: auto !important;
+            border-left: none !important;
+            border-top: 2px solid var(--ink);
+            padding-left: 0 !important;
+            margin-top: 14px;
+            padding-top: 12px;
+          }
+        }
+      `}</style>
     </div>
   );
 }

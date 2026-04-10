@@ -22,6 +22,7 @@ const PlanEntry = ({ plan, index, onDelete }) => {
     >
       {/* Row header */}
       <div
+        className="history-plan-row"
         onClick={() => setOpen(v => !v)}
         style={{
           display: 'grid',
@@ -97,7 +98,7 @@ const PlanEntry = ({ plan, index, onDelete }) => {
             exit={{ height: 0, opacity: 0 }}
             style={{ overflow: 'hidden' }}
           >
-            <div style={{ padding: '12px 0 20px 80px', display: 'flex', gap: 32, flexWrap: 'wrap' }}>
+            <div className="history-plan-expanded" style={{ padding: '12px 0 20px 80px', display: 'flex', gap: 32, flexWrap: 'wrap' }}>
               {/* Stats */}
               <div style={{ display: 'flex', gap: 24 }}>
                 {[
@@ -237,7 +238,7 @@ export default function HistoryPage() {
       </div>
 
       {/* Tab bar */}
-      <div style={{ display: 'flex', gap: 0, marginBottom: 24, borderBottom: '1.5px solid var(--rule)' }}>
+      <div className="history-tabbar" style={{ display: 'flex', gap: 0, marginBottom: 24, borderBottom: '1.5px solid var(--rule)' }}>
         {[
           { id: 'plans', label: `AI Plans (${totalPlans})` },
           { id: 'tasks', label: `Completed Tasks (${completedTasks.length})` },
@@ -259,7 +260,7 @@ export default function HistoryPage() {
       {tab === 'plans' && (
         <div>
           {/* Ledger column headers */}
-          <div style={{
+          <div className="history-plans-head hide-mobile" style={{
             display: 'grid', gridTemplateColumns: '80px 1fr 80px 60px 32px',
             gap: '0 16px', padding: '8px 0', borderBottom: '1.5px solid var(--ink)',
             background: 'var(--ink)',
@@ -303,7 +304,7 @@ export default function HistoryPage() {
       {tab === 'tasks' && (
         <div>
           {/* Header row */}
-          <div style={{
+          <div className="history-tasks-head hide-mobile" style={{
             display: 'grid', gridTemplateColumns: '1fr 100px 80px 80px',
             gap: '0 16px', padding: '8px 0', borderBottom: '1.5px solid var(--ink)',
             background: 'var(--ink)',
@@ -324,6 +325,7 @@ export default function HistoryPage() {
           ) : (
             completedTasks.map((task, i) => (
               <motion.div
+                className="history-task-row"
                 key={task._id}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -358,6 +360,47 @@ export default function HistoryPage() {
           )}
         </div>
       )}
+
+      <style>{`
+        @media (max-width: 900px) {
+          .history-tabbar {
+            overflow-x: auto;
+          }
+
+          .history-tabbar button {
+            white-space: nowrap;
+          }
+
+          .history-plan-row {
+            grid-template-columns: 72px 1fr 44px 28px !important;
+            gap: 0 10px !important;
+          }
+
+          .history-plan-expanded {
+            padding: 12px 0 16px 0 !important;
+            gap: 18px !important;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .history-plan-row {
+            grid-template-columns: 1fr auto !important;
+            row-gap: 8px;
+            padding: 12px 0 !important;
+          }
+
+          .history-task-row {
+            grid-template-columns: 1fr !important;
+            gap: 8px 0 !important;
+            padding: 10px 8px !important;
+          }
+
+          .history-task-row > span,
+          .history-task-row .badge {
+            margin-left: 21px;
+          }
+        }
+      `}</style>
     </div>
   );
 }

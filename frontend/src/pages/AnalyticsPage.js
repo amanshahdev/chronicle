@@ -112,7 +112,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Top stat strip */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '0 32px', marginBottom: 32, borderBottom: '1.5px solid var(--rule)' }}>
+      <div className="analytics-stat-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '0 32px', marginBottom: 32, borderBottom: '1.5px solid var(--rule)' }}>
         <StatBlock label="Total Tasks"     value={ov?.totalTasks ?? '—'}        unit="" />
         <StatBlock label="Completion Rate" value={ov?.completionRate ?? 0}      unit="%" accent="var(--terracotta)" />
         <StatBlock label="Productivity"    value={ov?.productivityScore ?? 0}   unit="%" />
@@ -121,7 +121,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Charts — 2-column grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '32px 40px' }}>
+      <div className="analytics-charts-grid" style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '32px 40px' }}>
 
         {/* Trend area */}
         <ChartWrap title="Completion Trend" note={`LAST ${days} DAYS — COMPLETED VS CREATED`}>
@@ -232,8 +232,12 @@ export default function AnalyticsPage() {
 
       <style>{`
         @media(max-width:900px) {
-          div[style*="gridTemplateColumns: '1.5fr 1fr'"] { grid-template-columns: 1fr !important; }
-          div[style*="gridTemplateColumns: 'repeat(5, 1fr)'"] { grid-template-columns: repeat(2,1fr) !important; }
+          .analytics-charts-grid { grid-template-columns: 1fr !important; gap: 22px 0 !important; }
+          .analytics-stat-grid { grid-template-columns: repeat(2,1fr) !important; gap: 0 16px !important; }
+        }
+
+        @media(max-width:640px) {
+          .analytics-stat-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </div>

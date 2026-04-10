@@ -89,6 +89,7 @@ export default function TaskDrawer({ isOpen, onClose, editTask = null }) {
 
           {/* Drawer */}
           <motion.div
+            className="task-drawer-panel"
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
@@ -97,13 +98,13 @@ export default function TaskDrawer({ isOpen, onClose, editTask = null }) {
               position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 201,
               background: 'var(--cream)',
               borderTop: '2.5px solid var(--ink)',
-              maxHeight: '88vh',
+              maxHeight: 'min(88vh, calc(100dvh - 8px))',
               display: 'flex', flexDirection: 'column',
               boxShadow: '0 -6px 40px rgba(26,22,18,0.2)',
             }}
           >
             {/* Drawer header */}
-            <div style={{
+            <div className="task-drawer-header" style={{
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
               padding: '16px 28px',
               borderBottom: '1.5px solid var(--rule)',
@@ -125,8 +126,8 @@ export default function TaskDrawer({ isOpen, onClose, editTask = null }) {
             </div>
 
             {/* Form body */}
-            <form onSubmit={handleSubmit} style={{ overflowY: 'auto', flex: 1, padding: '24px 28px' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '20px 28px' }}>
+            <form onSubmit={handleSubmit} className="task-drawer-form" style={{ overflowY: 'auto', flex: 1, padding: '24px 28px' }}>
+              <div className="task-drawer-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '20px 28px' }}>
 
                 {/* Title — full width */}
                 <div style={{ gridColumn: '1 / -1' }}>
@@ -235,13 +236,45 @@ export default function TaskDrawer({ isOpen, onClose, editTask = null }) {
               </div>
 
               {/* Actions */}
-              <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 24, paddingTop: 20, borderTop: '1.5px solid var(--rule)' }}>
+              <div className="task-drawer-actions" style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 24, paddingTop: 20, borderTop: '1.5px solid var(--rule)' }}>
                 <button type="button" className="btn btn-ghost btn-sm" onClick={onClose}>Cancel</button>
                 <button type="submit" className="btn btn-primary" disabled={saving}>
                   {saving ? 'Saving…' : editTask ? 'Save Changes' : 'Create Task'}
                 </button>
               </div>
             </form>
+
+            <style>{`
+              @media (max-width: 900px) {
+                .task-drawer-form {
+                  padding: 16px 14px !important;
+                }
+
+                .task-drawer-grid {
+                  grid-template-columns: 1fr 1fr !important;
+                  gap: 14px !important;
+                }
+              }
+
+              @media (max-width: 640px) {
+                .task-drawer-header {
+                  padding: 12px 14px !important;
+                }
+
+                .task-drawer-grid {
+                  grid-template-columns: 1fr !important;
+                }
+
+                .task-drawer-actions {
+                  flex-direction: column-reverse;
+                }
+
+                .task-drawer-actions .btn {
+                  width: 100%;
+                  justify-content: center;
+                }
+              }
+            `}</style>
           </motion.div>
         </>
       )}

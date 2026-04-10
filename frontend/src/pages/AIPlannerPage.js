@@ -28,6 +28,7 @@ const PlanItem = ({ item, onToggle }) => {
 
   return (
     <div
+      className="plan-item-row"
       style={{
         display: "grid",
         gridTemplateColumns: "48px 16px 1fr auto auto",
@@ -89,6 +90,7 @@ const PlanItem = ({ item, onToggle }) => {
 
       {/* Duration */}
       <span
+        className="plan-item-duration"
         style={{
           fontFamily: "var(--font-mono)",
           fontSize: "0.69rem",
@@ -187,6 +189,7 @@ export default function AIPlannerPage() {
 
   return (
     <div
+      className="planner-layout"
       style={{
         display: "grid",
         gridTemplateColumns: "1fr 300px",
@@ -195,9 +198,10 @@ export default function AIPlannerPage() {
       }}
     >
       {/* ── Main schedule column ────────────────────────────────── */}
-      <div style={{ borderRight: "1.5px solid var(--rule)", paddingRight: 32 }}>
+      <div className="planner-main" style={{ borderRight: "1.5px solid var(--rule)", paddingRight: 32 }}>
         {/* Header */}
         <div
+          className="planner-header"
           style={{
             display: "flex",
             alignItems: "flex-end",
@@ -241,7 +245,7 @@ export default function AIPlannerPage() {
             )}
           </div>
 
-          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+          <div className="planner-header-actions" style={{ display: "flex", gap: 10, alignItems: "center" }}>
             {/* Plan type toggle */}
             <div
               style={{
@@ -568,6 +572,7 @@ export default function AIPlannerPage() {
 
       {/* ── Right sidebar: tips + history ──────────────────────── */}
       <div
+        className="planner-sidebar"
         style={{
           paddingLeft: 28,
           display: "flex",
@@ -758,7 +763,55 @@ export default function AIPlannerPage() {
         )}
       </div>
 
-      <style>{`@media(max-width:900px){div[style*="gridTemplateColumns: '1fr 300px'"]{grid-template-columns:1fr!important;}}`}</style>
+      <style>{`
+        @media (max-width: 900px) {
+          .planner-layout {
+            grid-template-columns: 1fr !important;
+          }
+
+          .planner-main {
+            border-right: none !important;
+            padding-right: 0 !important;
+          }
+
+          .planner-sidebar {
+            padding-left: 0 !important;
+            margin-top: 18px;
+            border-top: 1px solid var(--rule);
+            padding-top: 12px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .planner-header {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 10px;
+          }
+
+          .planner-header-actions {
+            width: 100%;
+            flex-wrap: wrap;
+          }
+
+          .planner-header-actions > div {
+            width: 100%;
+          }
+
+          .planner-header-actions > div > button {
+            flex: 1;
+          }
+
+          .plan-item-row {
+            grid-template-columns: 42px 14px 1fr auto !important;
+            gap: 0 8px !important;
+          }
+
+          .plan-item-duration {
+            display: none;
+          }
+        }
+      `}</style>
     </div>
   );
 }
