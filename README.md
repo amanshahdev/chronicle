@@ -1,6 +1,6 @@
-# SmartFlow v2
+# Chronicle
 
-SmartFlow v2 is a full-stack productivity dashboard that helps users plan work, manage tasks, track progress, and generate AI-assisted schedules.
+Chronicle is a full-stack productivity dashboard that helps users plan work, manage tasks, track progress, and generate AI-assisted schedules.
 
 It includes:
 
@@ -32,7 +32,7 @@ It includes:
 ## Project Structure
 
 ```text
-smartflow-v2/
+chronicle/
   backend/
     config/
     controllers/
